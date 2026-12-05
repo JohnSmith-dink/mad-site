@@ -1,0 +1,1168 @@
+import { formatSizeMB } from "./manifest.js";
+
+function esc(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function renderLandingPage(info) {
+  const version = esc(info.version);
+  const sizeLabel = esc(formatSizeMB(info.installerSize));
+  const installerHref = esc(info.fromManifest ? "/download" : info.installerUrl);
+  const portableHref = esc(info.fromManifest ? "/download/portable" : info.portableUrl);
+  const sha = esc(info.installerSha256);
+  const repo = esc(info.repo);
+  const sourceHint = info.fromManifest ? "国内直连镜像" : "GitHub 官方发布页";
+
+  const shaSection = sha
+    ? `<details class="sha-details">
+        <summary>SHA-256 校验值</summary>
+        <div class="sha-box">
+          <code id="shaCode">${sha}</code>
+          <button type="button" class="sha-copy" id="shaCopyBtn">复制</button>
+        </div>
+      </details>`
+    : `<a class="meta-link" href="${repo}/releases/latest" target="_blank" rel="noopener">查看官方发布页与校验值 ↗</a>`;
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAD方舟日常托管 — Windows 明日方舟国服日常自动工具</title>
+<meta name="description" content="MAD方舟日常托管（MaaAutomatesDailies）：开源免费、本地运行的 Windows 明日方舟国服日常托管工具，开机无感自动清日常，跑完自动关模拟器。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg-grad: linear-gradient(125deg, #1A1D21 0%, #20242A 58%, #1B1E23 100%);
+  --line: #2A2F37;
+  --hero: #F0F2F4;
+  --hero-hover: #FFFFFF;
+  --hero-text: #181B1F;
+  --hero-sub: #656D78;
+  --blue: #0098DC;
+  --blue-hover: #0AA4E8;
+  --silver: #E3E6EA;
+  --silver-hover: #EEF0F3;
+  --silver-text: #1E2227;
+  --charcoal: #282D34;
+  --charcoal-aux: #22262C;
+  --charcoal-hover: #2C313A;
+  --charcoal-dim: #1F2329;
+  --inset: #15181C;
+  --amber: #E5A93B;
+  --red: #D94A4A;
+  --red-bg: #2B2326;
+  --text: #F3F5F7;
+  --text-2: #8B939E;
+  --text-3: #636B78;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  --ui: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--ui);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top bar */
+.topbar {
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 58px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.brand-name span {
+  font-weight: 400;
+  color: var(--text-2);
+}
+.brand-note {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.nav a:hover { color: var(--text); }
+
+/* Sections */
+.section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.dash {
+  width: 22px;
+  height: 2px;
+  background: var(--blue);
+  margin-bottom: 12px;
+}
+.section-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.section-sub {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-2);
+  max-width: 680px;
+}
+
+/* Screen 1: Hero (Left 5 : Right 7) */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 36px;
+  align-items: center;
+}
+.hero-title {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  margin: 14px 0 28px;
+  font-size: 14.5px;
+  color: var(--text-2);
+}
+.hero-slab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--hero);
+  color: var(--hero-text);
+  border: none;
+  padding: 18px 22px 18px 25px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.hero-slab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--blue);
+}
+.hero-slab:hover { background: var(--hero-hover); }
+.hero-slab-wm {
+  position: absolute;
+  right: -4px;
+  bottom: -10px;
+  font-family: "Segoe UI Black", "Arial Black", Arial, sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.055);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-slab-meta {
+  font-size: 12px;
+  color: var(--hero-sub);
+  margin-bottom: 3px;
+}
+.hero-slab-label {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--hero-text);
+}
+.hero-slab-arrow {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-left: 16px;
+  position: relative;
+  z-index: 1;
+}
+.hero-secondary {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.meta-link {
+  color: var(--text-2);
+  border-bottom: 1px solid transparent;
+}
+.meta-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--text-2);
+}
+.sha-details { width: 100%; margin-top: 2px; }
+.sha-details summary {
+  cursor: pointer;
+  color: var(--text-3);
+  font-size: 12px;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sha-details summary::-webkit-details-marker { display: none; }
+.sha-details summary:hover { color: var(--text-2); }
+.sha-box {
+  margin-top: 8px;
+  background: var(--inset);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sha-box code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-2);
+  word-break: break-all;
+}
+.sha-copy {
+  flex-shrink: 0;
+  background: var(--charcoal);
+  color: var(--text);
+  border: none;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: var(--ui);
+  cursor: pointer;
+}
+.sha-copy:hover { background: var(--blue); }
+
+/* 1:1 Desktop Client Preview (Composition D) */
+.preview-shell {
+  background: linear-gradient(125deg, #1A1D21 0%, #20242A 58%, #1B1E23 100%);
+  border: 1px solid #2D323A;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+.preview-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: #15181C;
+  padding: 4px;
+}
+.preview-tab {
+  border: none;
+  background: var(--charcoal-aux);
+  color: var(--text-2);
+  font-family: var(--ui);
+  font-size: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.preview-tab:hover { background: var(--charcoal-hover); color: var(--text); }
+.preview-tab.active { background: var(--blue); color: #FFFFFF; font-weight: 600; }
+
+.client-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px 4px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.client-bar strong { color: var(--text); }
+.client-winbtns { color: var(--text-3); letter-spacing: 10px; }
+.client-stage {
+  padding: 8px 18px 18px;
+  min-height: 274px;
+  display: none;
+}
+.client-stage.active { display: grid; gap: 14px; }
+.client-stage.split-5-7 { grid-template-columns: 5fr 7fr; }
+.client-stage.split-6-6 { grid-template-columns: 6fr 6fr; }
+.client-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.c-dash { width: 18px; height: 2px; background: var(--blue); }
+.c-stamp { font-family: var(--mono); font-size: 10.5px; color: var(--text-2); margin-top: 6px; }
+.c-big { font-size: 30px; font-weight: 700; line-height: 1.15; }
+.c-sub { font-size: 11.5px; color: var(--text-2); margin-top: 8px; }
+.c-sub-dim { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.client-right {
+  display: grid;
+  gap: 6px;
+}
+.client-right.rows-managed { grid-template-rows: 42% 37% 21%; }
+.client-right.rows-unmanaged { grid-template-rows: 43% 36% 21%; }
+.c-hero {
+  position: relative;
+  background: var(--hero);
+  color: var(--hero-text);
+  padding: 12px 14px 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.c-hero::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--blue);
+}
+.c-hero-sub { font-size: 10.5px; color: var(--hero-sub); }
+.c-hero-title { font-size: 18px; font-weight: 700; }
+.c-hero-wm {
+  position: absolute;
+  right: -3px; bottom: -8px;
+  font-family: "Segoe UI Black", Arial, sans-serif;
+  font-size: 28px;
+  color: rgba(0, 0, 0, 0.055);
+  pointer-events: none;
+}
+.c-card {
+  background: var(--charcoal);
+  padding: 10px 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.c-7bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.c-day { text-align: center; }
+.c-day i { display: block; height: 5px; background: var(--blue); margin-bottom: 4px; }
+.c-day.warn i { background: var(--amber); }
+.c-day.empty i { background: #3A404A; }
+.c-day.today i { background: var(--hero); }
+.c-day span { font-family: var(--mono); font-size: 10px; color: var(--text-3); }
+.c-day.today span { color: var(--text); font-weight: 700; }
+.c-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.c-75col { display: grid; grid-template-columns: 7fr 5fr; gap: 6px; }
+.c-btn-silver {
+  background: var(--silver);
+  color: var(--silver-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+}
+.c-btn-dark {
+  background: var(--charcoal-aux);
+  color: var(--text-2);
+  font-size: 11.5px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+}
+.c-blue-tile {
+  background: var(--blue);
+  color: #FFFFFF;
+  padding: 10px 11px;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+.c-blue-tile::after {
+  content: "AUTO";
+  position: absolute;
+  right: -3px; bottom: -7px;
+  font-family: "Segoe UI Black", Arial, sans-serif;
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.12);
+}
+.c-step-list { display: grid; grid-template-rows: repeat(5, 1fr); gap: 5px; }
+.c-step {
+  background: var(--charcoal-dim);
+  color: var(--text-3);
+  padding: 0 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px;
+}
+.c-step.done {
+  background: #252A31;
+  color: var(--text);
+  border-left: 3px solid var(--blue);
+}
+.c-step.active {
+  background: var(--hero);
+  color: var(--hero-text);
+  font-weight: 700;
+  border-left: 4px solid var(--blue);
+  margin-left: -10px;
+  box-shadow: var(--shadow);
+}
+.c-pct {
+  font-family: var(--mono);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1;
+}
+.c-pct small { font-size: 20px; color: var(--text-2); margin-left: 2px; }
+.c-pbar { height: 6px; background: var(--charcoal); margin-top: 10px; }
+.c-pbar > span { display: block; height: 100%; width: 63%; background: var(--blue); }
+
+/* Screen 2: SmartScreen */
+.smart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.smart-card {
+  background: var(--charcoal);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.smart-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.smart-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.smart-label {
+  font-size: 16px;
+  font-weight: 700;
+}
+.ss-mock {
+  background: #0F5CA8;
+  color: #FFFFFF;
+  padding: 18px 18px 16px;
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ss-mock-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.ss-mock-body { font-size: 12px; color: rgba(255,255,255,0.84); }
+.ss-link-hl {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 8px;
+  background: #FFFFFF;
+  color: #0F5CA8;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.ss-btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ss-btn-ghost {
+  background: rgba(255,255,255,0.16);
+  color: #FFFFFF;
+  padding: 5px 14px;
+  font-size: 12px;
+}
+.ss-btn-hl {
+  background: #FFFFFF;
+  color: #0F5CA8;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* Screen 3: Steps & FAQ */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 42px;
+}
+.step-col {
+  padding: 24px 22px 24px 0;
+}
+.step-col + .step-col {
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.step-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.step-col h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.step-col p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  cursor: pointer;
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--text-2);
+}
+.faq-item[open] summary::after { content: "−"; color: var(--blue); }
+.faq-item p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  max-width: 780px;
+}
+
+/* Screen 4: Feedback */
+.fb-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px;
+  align-items: start;
+}
+.fb-form {
+  background: var(--charcoal);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field label span { font-weight: 400; color: var(--text-3); margin-left: 6px; }
+.field textarea, .field input[type="text"] {
+  width: 100%;
+  background: var(--inset);
+  color: var(--text);
+  border: none;
+  padding: 11px 12px;
+  font-family: var(--ui);
+  font-size: 13.5px;
+  outline: none;
+}
+.field textarea:focus, .field input[type="text"]:focus {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.field textarea { min-height: 112px; resize: vertical; }
+.dropzone {
+  background: var(--inset);
+  padding: 18px 16px;
+  text-align: center;
+  cursor: pointer;
+  border: 1px dashed #3A404A;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.dropzone.dragover {
+  border-color: var(--blue);
+  background: #1A242D;
+}
+.dropzone-main { font-size: 13px; color: var(--text); }
+.dropzone-sub { font-size: 11.5px; color: var(--text-3); margin-top: 4px; }
+.file-chip {
+  margin-top: 10px;
+  background: var(--charcoal-aux);
+  padding: 8px 12px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.file-chip.show { display: flex; }
+.file-remove {
+  background: transparent;
+  color: var(--text-2);
+  border: none;
+  cursor: pointer;
+  font-family: var(--ui);
+  font-size: 12px;
+}
+.file-remove:hover { color: var(--red); }
+.submit-slab {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--hero);
+  color: var(--hero-text);
+  border: none;
+  padding: 14px 18px 14px 22px;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.submit-slab::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: var(--blue);
+}
+.submit-slab:hover { background: var(--hero-hover); }
+.submit-slab:disabled { background: #3A404A; color: var(--text-2); cursor: not-allowed; }
+.fb-status {
+  margin-top: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  display: none;
+}
+.fb-status.ok { display: block; background: #1B2B24; color: #9FE2C0; border-left: 3px solid var(--blue); }
+.fb-status.err { display: block; background: var(--red-bg); color: #F2A5A5; border-left: 3px solid var(--red); }
+
+/* Footer */
+.footer {
+  padding: 32px 0 44px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+.footer p { margin: 0 0 8px; }
+.footer a { color: var(--text-2); border-bottom: 1px solid #3A404A; }
+.footer a:hover { color: var(--text); border-bottom-color: var(--text); }
+
+@media (max-width: 900px) {
+  .hero-grid, .fb-grid, .smart-grid, .steps-grid { grid-template-columns: 1fr; }
+  .step-col { padding: 18px 0; }
+  .step-col + .step-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; }
+  .brand-note { display: none; }
+  .hero-title { font-size: 32px; }
+}
+@media (max-width: 600px) {
+  .nav { gap: 14px; font-size: 12px; }
+  .client-stage.split-5-7, .client-stage.split-6-6 { grid-template-columns: 1fr; }
+  .c-step.active { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="MAD">
+      <div class="brand-name">MAD <span>/ 方舟日常托管</span></div>
+      <span class="brand-note">本地运行 · 账号不出本机</span>
+    </a>
+    <nav class="nav">
+      <a href="#smartscreen">安装指引</a>
+      <a href="#faq">常见问题</a>
+      <a href="#feedback">问题反馈</a>
+      <a href="${repo}" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Screen 1: Hero -->
+  <section class="section">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="dash"></div>
+        <h1 class="hero-title">每天自动清完<br>明日方舟日常</h1>
+        <p class="hero-sub">自动准备模拟器与官服客户端 · 开机无感运行 · 跑完自动关机</p>
+        <a class="hero-slab" href="${installerHref}">
+          <span class="hero-slab-wm">DOWNLOAD</span>
+          <div>
+            <div class="hero-slab-meta">v${version} · ${sizeLabel} · Windows 10/11 64位（${sourceHint}）</div>
+            <div class="hero-slab-label">下载 Windows 安装包</div>
+          </div>
+          <span class="hero-slab-arrow">▸</span>
+        </a>
+        <div class="hero-secondary">
+          <a class="meta-link" href="${portableHref}">下载便携 ZIP 包</a>
+          <span>·</span>
+          <a class="meta-link" href="#smartscreen">首次安装遇到蓝色提示？</a>
+          ${shaSection}
+        </div>
+      </div>
+
+      <!-- 1:1 Desktop Client Preview -->
+      <div class="preview-shell" aria-label="客户端界面预览">
+        <div class="preview-tabs" role="tablist">
+          <button type="button" class="preview-tab active" data-tab="managed">已托管 · 今日完成</button>
+          <button type="button" class="preview-tab" data-tab="unmanaged">首次开启</button>
+          <button type="button" class="preview-tab" data-tab="running">运行中 63%</button>
+        </div>
+        <div class="client-bar">
+          <div><strong>MAD</strong> / 方舟日常托管</div>
+          <div class="client-winbtns">─ ✕</div>
+        </div>
+
+        <!-- Preview 1: Managed -->
+        <div class="client-stage split-5-7 active" data-panel="managed">
+          <div class="client-left">
+            <div>
+              <div class="c-dash"></div>
+              <div class="c-stamp">12/05 · 12:42 收尾关机</div>
+            </div>
+            <div>
+              <div class="c-big">今日完成</div>
+              <div class="c-sub">下次运行：开机 5 分钟后</div>
+              <div class="c-sub-dim">不关机则每日 12:30 兜底</div>
+            </div>
+          </div>
+          <div class="client-right rows-managed">
+            <div class="c-hero">
+              <span class="c-hero-wm">TERMINAL</span>
+              <div>
+                <div class="c-hero-sub">手动触发一轮日常</div>
+                <div class="c-hero-title">立即运行</div>
+              </div>
+              <span style="color:#0098DC;font-weight:700;font-size:18px">▸</span>
+            </div>
+            <div class="c-card">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px">
+                <span>近七天记录</span>
+                <span style="color:#8B939E;font-size:10.5px">点击查看明细 ›</span>
+              </div>
+              <div class="c-7bar">
+                <div class="c-day empty"><i></i><span>29</span></div>
+                <div class="c-day"><i></i><span>30</span></div>
+                <div class="c-day"><i></i><span>01</span></div>
+                <div class="c-day warn"><i></i><span>02</span></div>
+                <div class="c-day"><i></i><span>03</span></div>
+                <div class="c-day"><i></i><span>04</span></div>
+                <div class="c-day today"><i></i><span>今</span></div>
+              </div>
+            </div>
+            <div class="c-2col">
+              <div class="c-btn-silver">更改运行方式 ›</div>
+              <div class="c-btn-dark">高级设置与日志 ▾</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview 2: Unmanaged -->
+        <div class="client-stage split-5-7" data-panel="unmanaged">
+          <div class="client-left">
+            <div><div class="c-dash"></div></div>
+            <div>
+              <div class="c-big">尚未开启</div>
+              <div class="c-sub">首次会自动配置模拟器与官服游戏</div>
+              <div class="c-sub-dim">全程约需 30–60 分钟</div>
+            </div>
+          </div>
+          <div class="client-right rows-unmanaged">
+            <div class="c-hero">
+              <span class="c-hero-wm">START</span>
+              <div>
+                <div class="c-hero-sub">配置每日计划并立即清一次日常</div>
+                <div class="c-hero-title">开始托管</div>
+              </div>
+              <span style="color:#0098DC;font-weight:700;font-size:18px">▸</span>
+            </div>
+            <div class="c-75col">
+              <div class="c-blue-tile">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+                  <span>开机后自动运行</span>
+                  <span style="font-size:10px">推荐</span>
+                </div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,0.86)">开机 5 分钟后 · 12:30 兜底</div>
+              </div>
+              <div class="c-card">
+                <div style="font-size:11.5px;font-weight:700">每天固定时间</div>
+                <div style="font-family:var(--mono);font-size:14px;background:#15181C;padding:4px 8px;display:inline-block;margin-top:6px">12 : 30</div>
+              </div>
+            </div>
+            <div class="c-2col">
+              <div class="c-btn-dark">近七天记录</div>
+              <div class="c-btn-dark">高级设置与日志 ▾</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview 3: Running -->
+        <div class="client-stage split-6-6" data-panel="running">
+          <div class="client-left">
+            <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#8B939E">
+              <span style="width:7px;height:7px;background:#0098DC;display:inline-block"></span>
+              正在自动运行
+            </div>
+            <div>
+              <div class="c-pct">63<small>%</small></div>
+              <div class="c-sub" style="color:#F3F5F7">正在下载游戏客户端</div>
+              <div class="c-sub-dim" style="font-family:var(--mono)">1134 / 1800 MB</div>
+              <div class="c-pbar"><span></span></div>
+            </div>
+          </div>
+          <div class="c-step-list">
+            <div class="c-step done"><span>01 准备组件</span><span style="color:#0098DC">✓</span></div>
+            <div class="c-step done"><span>02 启动模拟器</span><span style="color:#0098DC">✓</span></div>
+            <div class="c-step active"><span>03 准备游戏</span><span style="color:#0098DC">进行中</span></div>
+            <div class="c-step"><span>04 登录账号</span><span></span></div>
+            <div class="c-step"><span>05 执行日常</span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 2: Windows SmartScreen -->
+  <section class="section" id="smartscreen">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="dash"></div>
+          <h2 class="section-title">Windows 弹出蓝色保护提示怎么办？</h2>
+          <p class="section-sub">本项目完全免费开源，免费代码签名正在审核中。首次双击安装程序时，若 Windows 弹出「Windows 已保护你的电脑」，按下面两步即可正常安装。</p>
+        </div>
+      </div>
+      <div class="smart-grid">
+        <div class="smart-card">
+          <div class="smart-step-head">
+            <span class="smart-num">01</span>
+            <span class="smart-label">点击提示文字下方的「更多信息」</span>
+          </div>
+          <div class="ss-mock">
+            <div>
+              <div class="ss-mock-title">Windows 已保护你的电脑</div>
+              <div class="ss-mock-body">Microsoft Defender SmartScreen 阻止了无法识别的应用启动。运行此应用可能会导致你的电脑存在风险。</div>
+              <span class="ss-link-hl">更多信息</span>
+            </div>
+            <div class="ss-btn-row">
+              <span class="ss-btn-ghost">不运行</span>
+            </div>
+          </div>
+        </div>
+        <div class="smart-card">
+          <div class="smart-step-head">
+            <span class="smart-num">02</span>
+            <span class="smart-label">点击右下角出现的「仍要运行」</span>
+          </div>
+          <div class="ss-mock">
+            <div>
+              <div class="ss-mock-title">Windows 已保护你的电脑</div>
+              <div class="ss-mock-body">应用：MaaAutomatesDailies-windows-x64.exe<br>发布者：未知发布者</div>
+            </div>
+            <div class="ss-btn-row">
+              <span class="ss-btn-hl">仍要运行</span>
+              <span class="ss-btn-ghost">不运行</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: 3 Steps & FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="dash"></div>
+          <h2 class="section-title">三步开始使用</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-col">
+          <div class="step-n">01</div>
+          <h3>安装并点击「开始托管」</h3>
+          <p>双击安装完成后会自动打开启动器，点「开始托管」。如果本机还没装 MuMu 模拟器或 MAA，软件会自动从官方和镜像下载准备。</p>
+        </div>
+        <div class="step-col">
+          <div class="step-n">02</div>
+          <h3>在模拟器里登录一次官服账号</h3>
+          <p>首次启动会自动弹出模拟器和《明日方舟》。完成登录、关掉公告，停在能看到「终端」的游戏首页，程序就会自动接管。</p>
+        </div>
+        <div class="step-col">
+          <div class="step-n">03</div>
+          <h3>以后开机自动清日常</h3>
+          <p>每次开机 5 分钟后自动清完公招、基建、理智作战、信用购物和任务领奖，跑完后自动关闭模拟器，不打扰日常使用。</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-bottom:14px">
+        <div>
+          <h2 class="section-title" style="font-size:22px">常见问题</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>第一次大概需要多久、占多少硬盘空间？</summary>
+          <p>如果电脑上还没有模拟器和游戏，首次下载安装模拟器和完整游戏资源约需 30–60 分钟，建议预留 15–20 GB 硬盘空间；如果已经装好了 MuMu 和《明日方舟》，几分钟即可完成配置并开始日常。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我的游戏账号密码安全吗？</summary>
+          <p>程序 100% 在你自己的电脑本地运行，账号密码与验证码全程由你在官方游戏画面中自行输入，软件不读取、不保存、也不上传任何账号凭据。</p>
+        </details>
+        <details class="faq-item">
+          <summary>新号还没解锁 1-7 代理指挥怎么办？</summary>
+          <p>检测到关卡尚未解锁或无法使用代理指挥时，程序会自动跳过作战并照常完成公招、基建、信用与领奖等其余日常，不会卡死整轮任务。</p>
+        </details>
+        <details class="faq-item">
+          <summary>电脑不常关机，或者想在固定时间跑可以吗？</summary>
+          <p>默认采用「开机 5 分钟后自动运行」，并且每天 12:30 会自动兜底检查一次（当天已跑完会自动跳过）。你也可以在首页随时切换为「每天固定时间」，并按需开启睡眠唤醒。</p>
+        </details>
+        <details class="faq-item">
+          <summary>如何彻底卸载？</summary>
+          <p>在 Windows「设置 → 应用 → 已安装的应用」中卸载「MAD方舟日常托管」即可，卸载程序会自动清理对应的 Windows 计划任务。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 4: Feedback -->
+  <section class="section" id="feedback">
+    <div class="wrap fb-grid">
+      <div>
+        <div class="dash"></div>
+        <h2 class="section-title">问题反馈与诊断包投递</h2>
+        <p class="section-sub" style="margin-top:14px">
+          遇到异常时，点击软件界面上的「导出诊断包」，桌面会生成一份已自动抹除电脑用户名的脱敏压缩包（不含任何账号密码）。
+        </p>
+        <p class="section-sub" style="margin-top:10px">
+          把桌面的 .zip 诊断包拖入右侧即可直接发送给开发者，无需注册 GitHub 账号。
+        </p>
+      </div>
+      <form class="fb-form" id="fbForm" novalidate>
+        <div class="field">
+          <label for="fbMessage">遇到了什么问题<span>必填，1–1000 字</span></label>
+          <textarea id="fbMessage" name="message" maxlength="1000" placeholder="例如：点开始托管后卡在准备游戏，或某一步报错…"></textarea>
+        </div>
+        <div class="field">
+          <label for="fbContact">联系方式<span>选填，邮箱或 QQ，方便回复</span></label>
+          <input id="fbContact" name="contact" type="text" maxlength="100" placeholder="选填">
+        </div>
+        <div class="field">
+          <label>诊断包附件<span>选填，仅支持 .zip，不超过 5 MB</span></label>
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-main">点击选择或把桌面的 .zip 诊断包拖到这里</div>
+            <div class="dropzone-sub">自动校验格式与大小，仅开发者可见</div>
+            <input type="file" id="fbFile" name="diag" accept=".zip,application/zip" hidden>
+          </div>
+          <div class="file-chip" id="fileChip">
+            <span id="fileName"></span>
+            <button type="button" class="file-remove" id="fileRemove">移除</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-slab" id="fbSubmit">
+          <span>提交反馈</span>
+          <span style="color:#0098DC">▸</span>
+        </button>
+        <div class="fb-status" id="fbStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>
+      开源项目：<a href="${repo}" target="_blank" rel="noopener">JohnSmith-dink/MaaAutomatesDailies</a>（MIT 许可证）
+    </p>
+    <p>
+      本站点提供的 MaaAssistantArknights（MAA）与 MaaResource 镜像文件均原样同步自官方发行版并经 SHA-256 校验，遵循 AGPL-3.0 许可证，官方源码与仓库见
+      <a href="https://github.com/MaaAssistantArknights/MaaAssistantArknights" target="_blank" rel="noopener">github.com/MaaAssistantArknights/MaaAssistantArknights</a>。
+    </p>
+    <p>非鹰角网络官方工具，与《明日方舟》官方无关。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Preview tab switcher
+  var tabs = document.querySelectorAll(".preview-tab");
+  var panels = document.querySelectorAll(".client-stage");
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-tab");
+      tabs.forEach(function (t) { t.classList.toggle("active", t === btn); });
+      panels.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-panel") === target); });
+    });
+  });
+
+  // SHA-256 copy
+  var copyBtn = document.getElementById("shaCopyBtn");
+  var shaCode = document.getElementById("shaCode");
+  if (copyBtn && shaCode) {
+    copyBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(shaCode.textContent.trim()).then(function () {
+        copyBtn.textContent = "已复制";
+        setTimeout(function () { copyBtn.textContent = "复制"; }, 1800);
+      });
+    });
+  }
+
+  // Feedback form + drag-and-drop zip validation
+  var form = document.getElementById("fbForm");
+  var dropzone = document.getElementById("dropzone");
+  var fileInput = document.getElementById("fbFile");
+  var fileChip = document.getElementById("fileChip");
+  var fileName = document.getElementById("fileName");
+  var fileRemove = document.getElementById("fileRemove");
+  var statusBox = document.getElementById("fbStatus");
+  var submitBtn = document.getElementById("fbSubmit");
+  var selectedFile = null;
+
+  function setStatus(ok, text) {
+    statusBox.className = "fb-status " + (ok ? "ok" : "err");
+    statusBox.textContent = text;
+  }
+
+  function clearFile() {
+    selectedFile = null;
+    fileInput.value = "";
+    fileChip.classList.remove("show");
+  }
+
+  function acceptFile(file) {
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".zip")) {
+      clearFile();
+      setStatus(false, "仅支持上传软件导出的 .zip 诊断包。");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      clearFile();
+      setStatus(false, "诊断包超过 5 MB 上限，请确认选择了正确的文件。");
+      return;
+    }
+    selectedFile = file;
+    var kb = Math.max(1, Math.round(file.size / 1024));
+    fileName.textContent = file.name + "（" + (kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB") + "）";
+    fileChip.classList.add("show");
+    statusBox.className = "fb-status";
+  }
+
+  dropzone.addEventListener("click", function () { fileInput.click(); });
+  fileInput.addEventListener("change", function () { acceptFile(fileInput.files[0]); });
+  fileRemove.addEventListener("click", clearFile);
+
+  ["dragenter", "dragover"].forEach(function (ev) {
+    dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add("dragover"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove("dragover"); });
+  });
+  dropzone.addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      acceptFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = document.getElementById("fbMessage").value.trim();
+    var contact = document.getElementById("fbContact").value.trim();
+    if (!msg) {
+      setStatus(false, "请先简单描述你遇到的问题。");
+      return;
+    }
+    var fd = new FormData();
+    fd.append("message", msg);
+    if (contact) fd.append("contact", contact);
+    if (selectedFile) fd.append("diag", selectedFile, selectedFile.name);
+
+    submitBtn.disabled = true;
+    setStatus(true, "正在提交反馈…");
+    fetch("/api/feedback", { method: "POST", body: fd })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          setStatus(true, "反馈已收到（编号 " + res.data.id + "），感谢提交！");
+          form.reset();
+          clearFile();
+        } else {
+          setStatus(false, (res.data && res.data.error) || "提交失败，请稍后重试。");
+        }
+      })
+      .catch(function () {
+        setStatus(false, "网络连接失败，请稍后重试。");
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>`;
+}

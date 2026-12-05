@@ -1,0 +1,15 @@
+{
+  "name": "mad-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official download mirror & feedback portal for MAD方舟日常托管 (mad.kalts.it)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
