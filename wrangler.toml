@@ -11,7 +11,7 @@ binding = "MAD_BUCKET"
 bucket_name = "mad-kalts-it"
 
 [vars]
-DEFAULT_VERSION = "0.15.1"
+DEFAULT_VERSION = "0.17.0"
 GITHUB_REPO = "https://github.com/JohnSmith-dink/MaaAutomatesDailies"
 
 # Secrets (configure via `wrangler secret put`):

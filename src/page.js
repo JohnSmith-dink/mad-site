@@ -787,6 +787,7 @@ a { color: inherit; text-decoration: none; }
               <div class="c-big">今日完成</div>
               <div class="c-sub">下次运行：开机 5 分钟后</div>
               <div class="c-sub-dim">不关机则每日 12:30 兜底</div>
+              <div class="c-sub-dim">刷取目标：上次作战（不可用回退 1-7）</div>
             </div>
           </div>
           <div class="client-right rows-managed">
@@ -814,7 +815,7 @@ a { color: inherit; text-decoration: none; }
               </div>
             </div>
             <div class="c-2col">
-              <div class="c-btn-silver">更改运行方式 ›</div>
+              <div class="c-btn-silver">运行与刷图 ›</div>
               <div class="c-btn-dark">高级设置与日志 ▾</div>
             </div>
           </div>
@@ -974,8 +975,8 @@ a { color: inherit; text-decoration: none; }
           <p>程序 100% 在你自己的电脑本地运行，账号密码与验证码全程由你在官方游戏画面中自行输入，软件不读取、不保存、也不上传任何账号凭据。</p>
         </details>
         <details class="faq-item">
-          <summary>新号还没解锁 1-7 代理指挥怎么办？</summary>
-          <p>检测到关卡尚未解锁或无法使用代理指挥时，程序会自动跳过作战并照常完成公招、基建、信用与领奖等其余日常，不会卡死整轮任务。</p>
+          <summary>日常默认刷哪一关？会碎源石或吃理智药吗？</summary>
+          <p>默认自动接着刷游戏里上次打的关卡（活动期间手打一遍活动关就会自动刷活动关；活动关服或尚未解锁时自动回退 1-7，若 1-7 也不能代理指挥则跳过作战并完成公招、基建、信用与领奖等其余日常）。你也可以在首页「运行与刷图 ›」一键切换为刷龙门币/作战记录或固定 1-7，并按需勾选自动吃掉 48 小时内快过期的理智药；所有内置方案绝不碎源石，也绝不动普通存药。</p>
         </details>
         <details class="faq-item">
           <summary>电脑不常关机，或者想在固定时间跑可以吗？</summary>

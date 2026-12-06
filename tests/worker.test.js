@@ -116,7 +116,7 @@ beforeEach(() => {
     MAD_BUCKET: bucket,
     ADMIN_TOKEN: "super-secret-admin-token",
     RATE_LIMIT_SALT: "test-salt-2026",
-    DEFAULT_VERSION: "0.15.1",
+    DEFAULT_VERSION: "0.17.0",
     GITHUB_REPO: "https://github.com/JohnSmith-dink/MaaAutomatesDailies",
   };
 });
@@ -126,7 +126,10 @@ describe("1. Manifest, Landing Page, Favicon, and Download Redirects", () => {
     const resHome = await worker.fetch(new Request("https://mad.kalts.it/"), env);
     expect(resHome.status).toBe(200);
     const html = await resHome.text();
-    expect(html).toContain("v0.15.1");
+    expect(html).toContain("v0.17.0");
+    expect(html).toContain("刷取目标：上次作战（不可用回退 1-7）");
+    expect(html).toContain("运行与刷图 ›");
+    expect(html).toContain("绝不碎源石");
     expect(html).toContain("https://github.com/JohnSmith-dink/MaaAutomatesDailies/releases/latest/download/MaaAutomatesDailies-windows-x64.exe");
     expect(html).toContain("AGPL-3.0");
 

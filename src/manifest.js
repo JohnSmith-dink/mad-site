@@ -10,7 +10,7 @@ export function resetManifestCache() {
 }
 
 export function fallbackReleaseInfo(env) {
-  const version = (env && env.DEFAULT_VERSION) || "0.15.1";
+  const version = (env && env.DEFAULT_VERSION) || "0.17.0";
   const repo = (env && env.GITHUB_REPO) || DEFAULT_GITHUB_REPO;
   return {
     fromManifest: false,
