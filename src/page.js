@@ -710,7 +710,7 @@ a { color: inherit; text-decoration: none; }
               <!-- 首页：今日完成 -->
               <div class="client-stage active" data-panel="home" data-page="home">
                 <div class="a-head">
-                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周日 · 每天 04:00（北京时间）换游戏日</div></div>
+                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周一 · 每天 04:00（北京时间）换游戏日</div></div>
                   <div class="a-lbl">开机后自动运行</div>
                 </div>
                 <div class="a-card a-wide">
@@ -746,7 +746,7 @@ a { color: inherit; text-decoration: none; }
               <!-- 首页：运行中 -->
               <div class="client-stage" data-panel="running" data-page="home">
                 <div class="a-head">
-                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周日 · 每天 04:00（北京时间）换游戏日</div></div>
+                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周一 · 每天 04:00（北京时间）换游戏日</div></div>
                   <div class="a-lbl">开机后自动运行</div>
                 </div>
                 <div class="a-card">
@@ -797,7 +797,7 @@ a { color: inherit; text-decoration: none; }
               <!-- 首页：助手 -->
               <div class="client-stage" data-panel="chat" data-page="home">
                 <div class="a-head">
-                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周日 · 每天 04:00（北京时间）换游戏日</div></div>
+                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周一 · 每天 04:00（北京时间）换游戏日</div></div>
                   <div class="a-lbl">开机后自动运行</div>
                 </div>
                 <div class="a-card a-wide">
