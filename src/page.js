@@ -290,15 +290,18 @@ a { color: inherit; text-decoration: none; }
 }
 .sha-copy:hover { background: var(--blue); }
 
-/* 1:1 Desktop Client Preview (Composition D) */
+/* 1:1 Desktop Client Preview: the v0.21 launcher (side menu + pages), its own palette */
 .preview-shell {
-  background: linear-gradient(125deg, #1A1D21 0%, #20242A 58%, #1B1E23 100%);
+  background: #15191D;
   border: 1px solid #2D323A;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --a-bg: #15191D; --a-side: #111417; --a-card: #1E2328; --a-card2: #252A30; --a-line: #2C3238; --a-line2: #363D44;
+  --a-ink: #E8EBEE; --a-ink2: #A9B0B8; --a-ink3: #8E969F; --a-acc: #3CC4D0; --a-acc-soft: #163A3F; --a-acc-ink: #8FE6ED;
+  --a-on-acc: #0B1216; --a-warn: #E0A33A;
 }
 .preview-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 4px;
   background: #15181C;
   padding: 4px;
@@ -309,161 +312,70 @@ a { color: inherit; text-decoration: none; }
   color: var(--text-2);
   font-family: var(--ui);
   font-size: 12px;
-  padding: 8px 10px;
+  padding: 8px 6px;
   cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease;
 }
 .preview-tab:hover { background: var(--charcoal-hover); color: var(--text); }
 .preview-tab.active { background: var(--blue); color: #FFFFFF; font-weight: 600; }
 
-.client-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 18px 4px;
-  font-size: 11px;
-  color: var(--text-2);
-}
-.client-bar strong { color: var(--text); }
-.client-winbtns { color: var(--text-3); letter-spacing: 10px; }
-.client-stage {
-  padding: 8px 18px 18px;
-  min-height: 274px;
-  display: none;
-}
-.client-stage.active { display: grid; gap: 14px; }
-.client-stage.split-5-7 { grid-template-columns: 5fr 7fr; }
-.client-stage.split-6-6 { grid-template-columns: 6fr 6fr; }
-.client-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 4px 0;
-}
-.c-dash { width: 18px; height: 2px; background: var(--blue); }
-.c-stamp { font-family: var(--mono); font-size: 10.5px; color: var(--text-2); margin-top: 6px; }
-.c-big { font-size: 30px; font-weight: 700; line-height: 1.15; }
-.c-sub { font-size: 11.5px; color: var(--text-2); margin-top: 8px; }
-.c-sub-dim { font-size: 11px; color: var(--text-3); margin-top: 2px; }
-.client-right {
-  display: grid;
-  gap: 6px;
-}
-.client-right.rows-managed { grid-template-rows: 42% 37% 21%; }
-.client-right.rows-unmanaged { grid-template-rows: 43% 36% 21%; }
-.c-hero {
-  position: relative;
-  background: var(--hero);
-  color: var(--hero-text);
-  padding: 12px 14px 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-.c-hero::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 4px;
-  background: var(--blue);
-}
-.c-hero-sub { font-size: 10.5px; color: var(--hero-sub); }
-.c-hero-title { font-size: 18px; font-weight: 700; }
-.c-hero-wm {
-  position: absolute;
-  right: -3px; bottom: -8px;
-  font-family: "Segoe UI Black", Arial, sans-serif;
-  font-size: 28px;
-  color: rgba(0, 0, 0, 0.055);
-  pointer-events: none;
-}
-.c-card {
-  background: var(--charcoal);
-  padding: 10px 12px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.c-7bar {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-  margin-top: 8px;
-}
-.c-day { text-align: center; }
-.c-day i { display: block; height: 5px; background: var(--blue); margin-bottom: 4px; }
-.c-day.warn i { background: var(--amber); }
-.c-day.empty i { background: #3A404A; }
-.c-day.today i { background: var(--hero); }
-.c-day span { font-family: var(--mono); font-size: 10px; color: var(--text-3); }
-.c-day.today span { color: var(--text); font-weight: 700; }
-.c-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.c-75col { display: grid; grid-template-columns: 7fr 5fr; gap: 6px; }
-.c-btn-silver {
-  background: var(--silver);
-  color: var(--silver-text);
-  font-size: 11.5px;
-  font-weight: 600;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow);
-}
-.c-btn-dark {
-  background: var(--charcoal-aux);
-  color: var(--text-2);
-  font-size: 11.5px;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow);
-}
-.c-blue-tile {
-  background: var(--blue);
-  color: #FFFFFF;
-  padding: 10px 11px;
-  position: relative;
-  overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between;
-  box-shadow: var(--shadow);
-}
-.c-blue-tile::after {
-  content: "AUTO";
-  position: absolute;
-  right: -3px; bottom: -7px;
-  font-family: "Segoe UI Black", Arial, sans-serif;
-  font-size: 26px;
-  color: rgba(255, 255, 255, 0.12);
-}
-.c-step-list { display: grid; grid-template-rows: repeat(5, 1fr); gap: 5px; }
-.c-step {
-  background: var(--charcoal-dim);
-  color: var(--text-3);
-  padding: 0 12px;
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 12px;
-}
-.c-step.done {
-  background: #252A31;
-  color: var(--text);
-  border-left: 3px solid var(--blue);
-}
-.c-step.active {
-  background: var(--hero);
-  color: var(--hero-text);
-  font-weight: 700;
-  border-left: 4px solid var(--blue);
-  margin-left: -10px;
-  box-shadow: var(--shadow);
-}
-.c-pct {
-  font-family: var(--mono);
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1;
-}
-.c-pct small { font-size: 20px; color: var(--text-2); margin-left: 2px; }
-.c-pbar { height: 6px; background: var(--charcoal); margin-top: 10px; }
-.c-pbar > span { display: block; height: 100%; width: 63%; background: var(--blue); }
+.app { color: var(--a-ink); font-size: 11px; line-height: 1.5; }
+.app-bar { height: 26px; display: flex; align-items: center; padding: 0 12px; background: var(--a-side);
+  border-bottom: 1px solid var(--a-line); font-size: 11px; color: var(--a-ink2); justify-content: space-between; }
+.app-bar b { color: var(--a-ink); font-weight: 600; }
+.app-body { display: grid; grid-template-columns: 112px 1fr; height: 430px; }
+.app-side { background: var(--a-side); border-right: 1px solid var(--a-line); display: flex; flex-direction: column;
+  justify-content: space-between; padding: 8px 6px 0; }
+.app-nav { display: block; padding: 5px 9px; border-radius: 6px; color: var(--a-ink2); margin-bottom: 1px; font-size: 11.5px; }
+.app-nav.on { background: var(--a-card2); color: var(--a-ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--a-acc); }
+.app-emu { border-top: 1px solid var(--a-line); padding: 9px 4px 10px; font-size: 10px; }
+.app-emu .ok { color: var(--a-acc); }
+.app-main { padding: 14px 16px 0; overflow: hidden; position: relative; }
+.client-stage { display: none; }
+.client-stage.active { display: flex; flex-direction: column; gap: 9px; }
+.a-h1 { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.a-sub { color: var(--a-ink2); font-size: 10.5px; }
+.a-lbl { color: var(--a-ink3); font-size: 10px; }
+.a-head { display: flex; justify-content: space-between; align-items: flex-end; }
+.a-card { background: var(--a-card); border: 1px solid var(--a-line); border-radius: 8px; padding: 10px 12px; }
+.a-wide { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.a-tag { display: inline-block; font-size: 9.5px; padding: 1px 7px; border-radius: 9px; background: var(--a-acc-soft); color: var(--a-acc-ink); }
+.a-big { font-size: 15px; font-weight: 700; margin: 3px 0 1px; }
+.a-btn { display: inline-block; padding: 4px 10px; border-radius: 6px; background: var(--a-card2); border: 1px solid var(--a-line2);
+  font-size: 10.5px; color: var(--a-ink); white-space: nowrap; }
+.a-btn.pri { background: var(--a-acc); border-color: var(--a-acc); color: var(--a-on-acc); font-weight: 600; }
+.a-btn.big { padding: 6px 16px; font-size: 11.5px; }
+.a-g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.a-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.a-qa b { display: block; font-size: 12px; margin: 1px 0; }
+.a-kv { display: flex; justify-content: space-between; gap: 8px; padding: 1.5px 0; font-size: 10.5px; }
+.a-kv span:last-child { color: var(--a-ink2); text-align: right; }
+.a-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; text-align: center; }
+.a-week i { display: block; height: 4px; border-radius: 2px; background: var(--a-acc); margin-bottom: 3px; }
+.a-week .w i { background: var(--a-warn); } .a-week .e i { background: var(--a-line2); }
+.a-week span { font-family: var(--mono); font-size: 9.5px; color: var(--a-ink3); }
+.a-week .t span { color: var(--a-ink); font-weight: 700; }
+.a-h3 { font-size: 12px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+.a-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+.a-steps i { display: block; height: 4px; border-radius: 2px; background: var(--a-line2); margin-bottom: 4px; overflow: hidden; }
+.a-steps .d i { background: var(--a-acc); }
+.a-steps .n i::before { content: ""; display: block; width: 45%; height: 100%; background: var(--a-acc); }
+.a-steps span { font-size: 9.5px; color: var(--a-ink3); } .a-steps .d span, .a-steps .n span { color: var(--a-ink); }
+.a-bar { height: 5px; border-radius: 3px; background: var(--a-line2); margin: 5px 0 3px; }
+.a-bar > span { display: block; height: 100%; width: 63%; border-radius: 3px; background: var(--a-acc); }
+.a-seg { border: 1px solid var(--a-line2); border-radius: 7px; padding: 5px 8px; font-size: 10.5px; background: var(--a-card); }
+.a-seg.on { border-color: var(--a-acc); background: var(--a-acc-soft); color: var(--a-acc-ink); }
+.a-seg b { display: block; font-size: 11px; }
+.a-seg small { display: block; font-size: 9.5px; color: var(--a-ink3); line-height: 1.35; }
+.a-seg.on small { color: var(--a-acc-ink); }
+.a-step { display: inline-flex; align-items: center; gap: 6px; }
+.a-step .a-btn { padding: 2px 8px; }
+.a-ask { display: flex; gap: 6px; align-items: center; padding: 5px 6px 5px 10px; }
+.a-ask span { flex: 1; color: var(--a-ink3); font-size: 10.5px; }
+.a-chat { display: flex; flex-direction: column; gap: 6px; }
+.a-msg { max-width: 78%; padding: 5px 9px; border-radius: 10px; background: var(--a-bg); font-size: 10.5px; align-self: flex-start; }
+.a-msg.me { align-self: flex-end; background: var(--a-acc); color: var(--a-on-acc); }
+.a-dim { opacity: 0.45; }
 
 /* Screen 2: SmartScreen */
 .smart-grid {
@@ -718,8 +630,9 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 600px) {
   .nav { gap: 14px; font-size: 12px; }
-  .client-stage.split-5-7, .client-stage.split-6-6 { grid-template-columns: 1fr; }
-  .c-step.active { margin-left: 0; }
+  .app-body { grid-template-columns: 1fr; height: auto; min-height: 430px; }
+  .app-side { display: none; }
+  .a-g3 { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -747,7 +660,7 @@ a { color: inherit; text-decoration: none; }
       <div>
         <div class="dash"></div>
         <h1 class="hero-title">每天自动清完<br>明日方舟日常</h1>
-        <p class="hero-sub">自动准备模拟器与官服客户端 · 开机无感运行 · 跑完自动关机</p>
+        <p class="hero-sub">自动准备模拟器与官服客户端 · 开机无感运行 · 跑完自动关模拟器</p>
         <a class="hero-slab" href="${installerHref}">
           <span class="hero-slab-wm">DOWNLOAD</span>
           <div>
@@ -764,122 +677,146 @@ a { color: inherit; text-decoration: none; }
         </div>
       </div>
 
-      <!-- 1:1 Desktop Client Preview -->
+      <!-- 1:1 Desktop Client Preview (launcher v0.21) -->
       <div class="preview-shell" aria-label="客户端界面预览">
         <div class="preview-tabs" role="tablist">
-          <button type="button" class="preview-tab active" data-tab="managed">已托管 · 今日完成</button>
-          <button type="button" class="preview-tab" data-tab="unmanaged">首次开启</button>
+          <button type="button" class="preview-tab active" data-tab="home">今日完成</button>
           <button type="button" class="preview-tab" data-tab="running">运行中 63%</button>
+          <button type="button" class="preview-tab" data-tab="rogue">集成战略</button>
+          <button type="button" class="preview-tab" data-tab="chat">助手</button>
         </div>
-        <div class="client-bar">
-          <div><strong>MAD</strong> / 方舟日常托管</div>
-          <div class="client-winbtns">─ ✕</div>
-        </div>
-
-        <!-- Preview 1: Managed -->
-        <div class="client-stage split-5-7 active" data-panel="managed">
-          <div class="client-left">
-            <div>
-              <div class="c-dash"></div>
-              <div class="c-stamp">12/05 · 12:42 收尾关机</div>
-            </div>
-            <div>
-              <div class="c-big">今日完成</div>
-              <div class="c-sub">下次运行：开机 5 分钟后</div>
-              <div class="c-sub-dim">不关机则每日 12:30 兜底</div>
-              <div class="c-sub-dim">刷取目标：上次作战（不可用回退 1-7）</div>
-            </div>
-          </div>
-          <div class="client-right rows-managed">
-            <div class="c-hero">
-              <span class="c-hero-wm">TERMINAL</span>
+        <div class="app">
+          <div class="app-bar"><b>MAD 方舟日常托管</b><span>─ ☐ ✕</span></div>
+          <div class="app-body">
+            <div class="app-side">
               <div>
-                <div class="c-hero-sub">手动触发一轮日常</div>
-                <div class="c-hero-title">立即运行</div>
+                <span class="app-nav on" data-page="home">首页</span>
+                <span class="app-nav" data-page="daily">日常</span>
+                <span class="app-nav" data-page="fight">刷图</span>
+                <span class="app-nav" data-page="rogue">集成战略</span>
+                <span class="app-nav" data-page="reclaim">生息演算</span>
+                <span class="app-nav" data-page="history">记录</span>
+                <span class="app-nav" data-page="prefs">设置</span>
               </div>
-              <span style="color:#0098DC;font-weight:700;font-size:18px">▸</span>
-            </div>
-            <div class="c-card">
-              <div style="display:flex;justify-content:space-between;font-size:11.5px">
-                <span>近七天记录</span>
-                <span style="color:#8B939E;font-size:10.5px">点击查看明细 ›</span>
-              </div>
-              <div class="c-7bar">
-                <div class="c-day empty"><i></i><span>29</span></div>
-                <div class="c-day"><i></i><span>30</span></div>
-                <div class="c-day"><i></i><span>01</span></div>
-                <div class="c-day warn"><i></i><span>02</span></div>
-                <div class="c-day"><i></i><span>03</span></div>
-                <div class="c-day"><i></i><span>04</span></div>
-                <div class="c-day today"><i></i><span>今</span></div>
+              <div class="app-emu">
+                <div class="a-lbl">模拟器</div>
+                <div>MuMu · 实例 0</div>
+                <div class="ok">● 已选好</div>
+                <span class="a-btn" style="margin-top:5px;font-size:9.5px;padding:2px 7px">打开模拟器窗口</span>
               </div>
             </div>
-            <div class="c-2col">
-              <div class="c-btn-silver">运行与刷图 ›</div>
-              <div class="c-btn-dark">高级设置与日志 ▾</div>
-            </div>
-          </div>
-        </div>
+            <div class="app-main">
 
-        <!-- Preview 2: Unmanaged -->
-        <div class="client-stage split-5-7" data-panel="unmanaged">
-          <div class="client-left">
-            <div><div class="c-dash"></div></div>
-            <div>
-              <div class="c-big">尚未开启</div>
-              <div class="c-sub">首次会自动配置模拟器与官服游戏</div>
-              <div class="c-sub-dim">全程约需 30–60 分钟</div>
-            </div>
-          </div>
-          <div class="client-right rows-unmanaged">
-            <div class="c-hero">
-              <span class="c-hero-wm">START</span>
-              <div>
-                <div class="c-hero-sub">配置每日计划并立即清一次日常</div>
-                <div class="c-hero-title">开始托管</div>
-              </div>
-              <span style="color:#0098DC;font-weight:700;font-size:18px">▸</span>
-            </div>
-            <div class="c-75col">
-              <div class="c-blue-tile">
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
-                  <span>开机后自动运行</span>
-                  <span style="font-size:10px">推荐</span>
+              <!-- 首页：今日完成 -->
+              <div class="client-stage active" data-panel="home" data-page="home">
+                <div class="a-head">
+                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周日 · 每天 04:00（北京时间）换游戏日</div></div>
+                  <div class="a-lbl">开机后自动运行</div>
                 </div>
-                <div style="font-size:10.5px;color:rgba(255,255,255,0.86)">开机 5 分钟后 · 12:30 兜底</div>
+                <div class="a-card a-wide">
+                  <div><span class="a-tag">已完成 · 12:42</span><div class="a-big">今天的日常清完了</div><div class="a-sub">模拟器已关闭。</div></div>
+                  <span class="a-btn">再刷点图</span>
+                </div>
+                <div class="a-g3">
+                  <div class="a-card a-qa"><div class="a-lbl">刷图</div><b>1-7 用完理智</b><div class="a-sub">不吃药、不碎石</div></div>
+                  <div class="a-card a-qa"><div class="a-lbl">只领奖励</div><b>任务奖励</b><div class="a-sub">一两分钟，模拟器不关</div></div>
+                  <div class="a-card a-qa"><div class="a-lbl">上次的集成战略</div><b>岁的界园志异</b><div class="a-sub">刷等级 · 5 局，一键开始</div></div>
+                </div>
+                <div class="a-g2">
+                  <div class="a-card">
+                    <div class="a-h3">日常会做什么<span class="a-btn" style="padding:1px 7px;font-size:9.5px">修改</span></div>
+                    <div class="a-kv"><span>基建</span><span>自动换班 · 无人机加速贸易站</span></div>
+                    <div class="a-kv"><span>公开招募</span><span>每天 4 次</span></div>
+                    <div class="a-kv"><span>刷理智</span><span>上次作战</span></div>
+                    <div class="a-kv"><span>信用商店</span><span>优先买招聘许可</span></div>
+                    <div class="a-kv"><span>领取奖励</span><span>任务奖励</span></div>
+                  </div>
+                  <div class="a-card">
+                    <div class="a-h3">最近 7 天<span class="a-btn" style="padding:1px 7px;font-size:9.5px">明细</span></div>
+                    <div class="a-week">
+                      <div class="e"><i></i><span>01</span></div><div><i></i><span>02</span></div><div><i></i><span>03</span></div>
+                      <div class="w"><i></i><span>04</span></div><div><i></i><span>05</span></div><div><i></i><span>06</span></div>
+                      <div class="t"><i></i><span>今</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="a-card a-ask"><span>想做什么直接说，比如“刷1-7用完理智”“今天日常做完了吗”</span><span class="a-btn pri" style="flex:none">发送</span></div>
               </div>
-              <div class="c-card">
-                <div style="font-size:11.5px;font-weight:700">每天固定时间</div>
-                <div style="font-family:var(--mono);font-size:14px;background:#15181C;padding:4px 8px;display:inline-block;margin-top:6px">12 : 30</div>
-              </div>
-            </div>
-            <div class="c-2col">
-              <div class="c-btn-dark">近七天记录</div>
-              <div class="c-btn-dark">高级设置与日志 ▾</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Preview 3: Running -->
-        <div class="client-stage split-6-6" data-panel="running">
-          <div class="client-left">
-            <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#8B939E">
-              <span style="width:7px;height:7px;background:#0098DC;display:inline-block"></span>
-              正在自动运行
+              <!-- 首页：运行中 -->
+              <div class="client-stage" data-panel="running" data-page="home">
+                <div class="a-head">
+                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周日 · 每天 04:00（北京时间）换游戏日</div></div>
+                  <div class="a-lbl">开机后自动运行</div>
+                </div>
+                <div class="a-card">
+                  <div class="a-wide"><div><div class="a-lbl">正在运行</div><div class="a-big" style="margin:0">清日常</div></div><span class="a-btn">停止</span></div>
+                  <div class="a-steps">
+                    <div class="d"><i></i><span>准备组件</span></div><div class="d"><i></i><span>启动模拟器</span></div>
+                    <div class="n"><i></i><span>准备游戏</span></div><div><i></i><span>登录账号</span></div><div><i></i><span>执行日常</span></div>
+                  </div>
+                  <div class="a-sub" style="color:var(--a-ink)">正在下载游戏客户端</div>
+                  <div class="a-bar"><span></span></div>
+                  <div class="a-lbl" style="font-family:var(--mono)">63% · 1134 / 1800 MB</div>
+                  <div style="margin-top:7px;display:flex;gap:6px"><span class="a-btn">运行日志</span><span class="a-btn">打开模拟器窗口</span></div>
+                </div>
+                <div class="a-g3 a-dim">
+                  <div class="a-card a-qa"><div class="a-lbl">刷图</div><b>1-7 用完理智</b><div class="a-sub">不吃药、不碎石</div></div>
+                  <div class="a-card a-qa"><div class="a-lbl">只领奖励</div><b>任务奖励</b><div class="a-sub">一两分钟，模拟器不关</div></div>
+                  <div class="a-card a-qa"><div class="a-lbl">上次的集成战略</div><b>岁的界园志异</b><div class="a-sub">刷等级 · 5 局，一键开始</div></div>
+                </div>
+                <div class="a-card a-ask"><span>想做什么直接说，比如“停”</span><span class="a-btn pri" style="flex:none">发送</span></div>
+              </div>
+
+              <!-- 集成战略 -->
+              <div class="client-stage" data-panel="rogue" data-page="rogue">
+                <div><div class="a-h1">集成战略</div><div class="a-sub">选主题和玩法，按 MAA 默认的分队和阵容自动打。打完模拟器不关。</div></div>
+                <div class="a-card">
+                  <div class="a-h3">打哪个主题</div>
+                  <div class="a-g3">
+                    <div class="a-seg">黑流树海</div><div class="a-seg on">岁的界园志异</div><div class="a-seg">萨卡兹的无终奇语</div>
+                    <div class="a-seg">探索者的银凇止境</div><div class="a-seg">水月与深蓝之树</div><div class="a-seg">傀影与猩红孤钻</div>
+                  </div>
+                </div>
+                <div class="a-card">
+                  <div class="a-h3">怎么打</div>
+                  <div class="a-g3">
+                    <div class="a-seg on"><b>刷等级</b><small>尽量往深处打，攒经验和蚀刻章</small></div>
+                    <div class="a-seg"><b>刷源石锭</b><small>第一层投资后就退出，存满自动停</small></div>
+                    <div class="a-seg"><b>凹开局</b><small>反复开局，等到想要的开局奖励</small></div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+                    <span style="width:46px">局数</span>
+                    <span class="a-step"><span class="a-btn">−</span><span style="font-family:var(--mono)">5 局</span><span class="a-btn">+</span></span>
+                    <span class="a-lbl">打满这些局就停；一局大约 20–40 分钟</span>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px"><span class="a-btn pri big">开始集成战略</span><span class="a-sub">首页会记住这次的选择，下次一键开始。</span></div>
+              </div>
+
+              <!-- 首页：助手 -->
+              <div class="client-stage" data-panel="chat" data-page="home">
+                <div class="a-head">
+                  <div><div class="a-h1">今天</div><div class="a-sub">12 月 7 日 周日 · 每天 04:00（北京时间）换游戏日</div></div>
+                  <div class="a-lbl">开机后自动运行</div>
+                </div>
+                <div class="a-card a-wide">
+                  <div><span class="a-tag">已完成 · 12:42</span><div class="a-big">今天的日常清完了</div><div class="a-sub">模拟器已关闭。</div></div>
+                  <span class="a-btn">再刷点图</span>
+                </div>
+                <div class="a-card">
+                  <div class="a-h3" style="font-weight:400"><span class="a-lbl">助手 · 都在本机处理，不联网</span><span class="a-btn" style="padding:1px 7px;font-size:9.5px">收起</span></div>
+                  <div class="a-chat">
+                    <div class="a-msg">想做什么直接说就行。比如“帮我清日常”“刷1-7用完理智”“领一下奖励”。</div>
+                    <div class="a-msg me">吃2瓶药刷CE-6</div>
+                    <div class="a-msg">刷 CE-6 到理智用完，会用掉最多 2 瓶理智药。确定吗？</div>
+                    <div style="display:flex;gap:6px"><span class="a-btn pri">确定</span><span class="a-btn">不用了</span></div>
+                  </div>
+                </div>
+                <div class="a-card a-ask"><span>想做什么直接说，比如“打5局萨卡兹刷源石锭”</span><span class="a-btn pri" style="flex:none">发送</span></div>
+              </div>
+
             </div>
-            <div>
-              <div class="c-pct">63<small>%</small></div>
-              <div class="c-sub" style="color:#F3F5F7">正在下载游戏客户端</div>
-              <div class="c-sub-dim" style="font-family:var(--mono)">1134 / 1800 MB</div>
-              <div class="c-pbar"><span></span></div>
-            </div>
-          </div>
-          <div class="c-step-list">
-            <div class="c-step done"><span>01 准备组件</span><span style="color:#0098DC">✓</span></div>
-            <div class="c-step done"><span>02 启动模拟器</span><span style="color:#0098DC">✓</span></div>
-            <div class="c-step active"><span>03 准备游戏</span><span style="color:#0098DC">进行中</span></div>
-            <div class="c-step"><span>04 登录账号</span><span></span></div>
-            <div class="c-step"><span>05 执行日常</span><span></span></div>
           </div>
         </div>
       </div>
@@ -945,8 +882,8 @@ a { color: inherit; text-decoration: none; }
       <div class="steps-grid">
         <div class="step-col">
           <div class="step-n">01</div>
-          <h3>安装并点击「开始托管」</h3>
-          <p>双击安装完成后会自动打开启动器，点「开始托管」。如果本机还没装 MuMu 模拟器或 MAA，软件会自动从官方和镜像下载准备。</p>
+          <h3>安装后跟着引导走一遍</h3>
+          <p>安装完会自动打开启动器，用对话的方式带你准备：本机没有 MuMu 模拟器、MAA 或游戏的，会自动从官方和镜像下载；再选好什么时候自动运行、理智拿来刷什么。</p>
         </div>
         <div class="step-col">
           <div class="step-n">02</div>
@@ -976,11 +913,19 @@ a { color: inherit; text-decoration: none; }
         </details>
         <details class="faq-item">
           <summary>日常默认刷哪一关？会碎源石或吃理智药吗？</summary>
-          <p>默认自动接着刷游戏里上次打的关卡（活动期间手打一遍活动关就会自动刷活动关；活动关服或尚未解锁时自动回退 1-7，若 1-7 也不能代理指挥则跳过作战并完成公招、基建、信用与领奖等其余日常）。你也可以在首页「运行与刷图 ›」一键切换为刷龙门币/作战记录或固定 1-7，并按需勾选自动吃掉 48 小时内快过期的理智药；所有内置方案绝不碎源石，也绝不动普通存药。</p>
+          <p>默认自动接着刷游戏里上次打的关卡（活动期间手打一遍活动关就会自动刷活动关；活动关服或尚未解锁时自动回退 1-7，若 1-7 也不能代理指挥则跳过作战并完成公招、基建、信用与领奖等其余日常）。你可以在「日常」页改成龙门币/经验轮换或固定 1-7，也可以在「刷图」页选好任意关卡后「设为日常的刷图目标」，并按需开启自动吃掉 48 小时内快过期的理智药。日常绝不碎源石，也绝不动普通存药；只有你在「刷图」页或助手里明确说了要用、并再点一次确认，才会用。</p>
         </details>
         <details class="faq-item">
           <summary>电脑不常关机，或者想在固定时间跑可以吗？</summary>
-          <p>默认采用「开机 5 分钟后自动运行」，并且每天 12:30 会自动兜底检查一次（当天已跑完会自动跳过）。你也可以在首页随时切换为「每天固定时间」，并按需开启睡眠唤醒。</p>
+          <p>默认采用「开机 5 分钟后自动运行」，并且每天 12:30 会自动兜底检查一次（当天已跑完会自动跳过）。你也可以在「日常」页随时切换为「每天固定时间」（可开启睡眠唤醒），或者不自动运行。</p>
+        </details>
+        <details class="faq-item">
+          <summary>除了清日常，还能做什么？</summary>
+          <p>左侧菜单里有：「刷图」选任意关卡和次数现在就刷；「集成战略」选主题、玩法（刷等级、刷源石锭、凹开局）和局数，按 MAA 默认阵容自动打；「生息演算」在沙洲遗闻刷点数，到时间自动停。首页还能一键只领奖励，或按上次的设置再打一轮集成战略。这些都是现在就跑一次，跑完模拟器不关。</p>
+        </details>
+        <details class="faq-item">
+          <summary>首页下面的助手是什么？</summary>
+          <p>可以直接打字让它做事，比如“刷1-7用完理智”“领一下奖励”“打5局萨卡兹刷源石锭”“今天日常做完了吗”“停”。全部在你电脑上按规则理解，不联网、不花钱；要用理智药或源石时，会先让你点「确定」。</p>
         </details>
         <details class="faq-item">
           <summary>如何彻底卸载？</summary>
@@ -1006,7 +951,7 @@ a { color: inherit; text-decoration: none; }
       <form class="fb-form" id="fbForm" novalidate>
         <div class="field">
           <label for="fbMessage">遇到了什么问题<span>必填，1–1000 字</span></label>
-          <textarea id="fbMessage" name="message" maxlength="1000" placeholder="例如：点开始托管后卡在准备游戏，或某一步报错…"></textarea>
+          <textarea id="fbMessage" name="message" maxlength="1000" placeholder="例如：点立即清日常后卡在准备游戏，或某一步报错…"></textarea>
         </div>
         <div class="field">
           <label for="fbContact">联系方式<span>选填，邮箱或 QQ，方便回复</span></label>
@@ -1057,6 +1002,9 @@ a { color: inherit; text-decoration: none; }
       var target = btn.getAttribute("data-tab");
       tabs.forEach(function (t) { t.classList.toggle("active", t === btn); });
       panels.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-panel") === target); });
+      var page = "home";
+      panels.forEach(function (p) { if (p.getAttribute("data-panel") === target) page = p.getAttribute("data-page"); });
+      document.querySelectorAll(".app-nav").forEach(function (n) { n.classList.toggle("on", n.getAttribute("data-page") === page); });
     });
   });
 

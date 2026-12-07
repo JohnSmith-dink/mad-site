@@ -127,8 +127,9 @@ describe("1. Manifest, Landing Page, Favicon, and Download Redirects", () => {
     expect(resHome.status).toBe(200);
     const html = await resHome.text();
     expect(html).toContain("v0.17.0");
-    expect(html).toContain("刷取目标：上次作战（不可用回退 1-7）");
-    expect(html).toContain("运行与刷图 ›");
+    expect(html).toContain("今天的日常清完了");
+    expect(html).toContain("集成战略");
+    expect(html).toContain("助手 · 都在本机处理，不联网");
     expect(html).toContain("绝不碎源石");
     expect(html).toContain("https://github.com/JohnSmith-dink/MaaAutomatesDailies/releases/latest/download/MaaAutomatesDailies-windows-x64.exe");
     expect(html).toContain("AGPL-3.0");
