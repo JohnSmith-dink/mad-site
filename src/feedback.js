@@ -33,7 +33,7 @@ export function isAuthorizedAdmin(request, env) {
   return constantTimeEqual(token, secret);
 }
 
-async function hashClientIp(ip, dayStr, env) {
+export async function hashClientIp(ip, dayStr, env) {
   const salt = (env && env.RATE_LIMIT_SALT) || (env && env.ADMIN_TOKEN) || "mad-default-salt";
   const data = new TextEncoder().encode(`${dayStr}:${salt}:${ip || "unknown"}`);
   const digest = await crypto.subtle.digest("SHA-256", data);

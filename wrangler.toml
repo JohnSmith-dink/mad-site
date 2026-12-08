@@ -6,6 +6,10 @@ routes = [
   { pattern = "mad.kalts.it", custom_domain = true }
 ]
 
+# Workers AI for /api/chat (the launcher assistant). Billed to this Cloudflare account.
+[ai]
+binding = "AI"
+
 [[r2_buckets]]
 binding = "MAD_BUCKET"
 bucket_name = "mad-kalts-it"
@@ -17,3 +21,5 @@ GITHUB_REPO = "https://github.com/JohnSmith-dink/MaaAutomatesDailies"
 # Secrets (configure via `wrangler secret put`):
 # - ADMIN_TOKEN      : Bearer token for /api/admin/feedback*
 # - RATE_LIMIT_SALT  : Random secret salt for daily hashed IP rate limiting
+# Optional vars for /api/chat: CHAT_MODEL (default @cf/zai-org/glm-4.7-flash),
+# CHAT_DAILY_CAP (all devices, default 2000/day), CHAT_DISABLED="1" to turn it off.
